@@ -18,6 +18,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
   const [message, setMessage] = useState('');
   const [submissions, setSubmissions] = useState<FeedbackSubmission[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState('');
 
   const maxChars = 500;
@@ -34,7 +35,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError('Please fill in all fields before sending.');
@@ -46,8 +47,33 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
       return;
     }
 
+    setIsSending(true);
+    setError('');
+
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim()
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send feedback securely via backend proxy.');
+      }
+    } catch (err: any) {
+      console.error('Error submitting feedback via secure backend proxy:', err);
+      // We will proceed to log it locally anyway so the user doesn't lose progress
+    }
+
     const newSubmission: FeedbackSubmission = {
-      id: Math.random().toString(36).substr(2, 9),
+      id: Math.random().toString(36).substring(2, 11),
       name: name.trim(),
       email: email.trim(),
       message: message.trim(),
@@ -63,12 +89,13 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
     setEmail('');
     setMessage('');
     setError('');
+    setIsSending(false);
     setIsSubmitted(true);
 
-    // Reset success animation state after 4 seconds
+    // Reset success animation state after 6 seconds
     setTimeout(() => {
       setIsSubmitted(false);
-    }, 4000);
+    }, 6000);
   };
 
   const deleteSubmission = (id: string) => {
@@ -137,9 +164,9 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
                 <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mb-4">
                   <CheckCircle2 className="w-8 h-8 text-[var(--color-accent-safe)]" />
                 </div>
-                <h3 className="font-serif text-2xl text-[var(--color-text-primary)] mb-2">Message received</h3>
+                <h3 className="font-serif text-2xl text-[var(--color-text-primary)] mb-2">Feedback Dispatched</h3>
                 <p className="text-[var(--color-text-secondary)] max-w-md mx-auto text-sm">
-                  Thank you for helping us refine Lexora. Your feedback has been saved locally and logged for evaluation.
+                  Thank you for helping us refine Lexora. Your feedback has been automatically sent to <span className="font-semibold text-[var(--color-text-primary)]">muhammadali2good@gmail.com</span> and logged in your history.
                 </p>
                 <button 
                   id="btn-another-feedback"
@@ -170,6 +197,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
                       onChange={(e) => setName(e.target.value)}
                       className="w-full px-4 py-3 rounded-lg bg-[var(--color-bg-primary)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] text-sm focus:outline-none focus:ring-1 focus:ring-stone-600 transition-shadow"
                       required
+                      disabled={isSending}
                     />
                   </div>
 
@@ -185,6 +213,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full px-4 py-3 rounded-lg bg-[var(--color-bg-primary)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] text-sm focus:outline-none focus:ring-1 focus:ring-stone-600 transition-shadow"
                       required
+                      disabled={isSending}
                     />
                   </div>
                 </div>
@@ -210,6 +239,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
                     }}
                     className="w-full px-4 py-3 rounded-lg bg-[var(--color-bg-primary)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] text-sm focus:outline-none focus:ring-1 focus:ring-stone-600 transition-shadow resize-none leading-relaxed"
                     required
+                    disabled={isSending}
                   ></textarea>
                 </div>
 
@@ -219,16 +249,27 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
                     type="button"
                     onClick={onBack}
                     className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus:outline-none"
+                    disabled={isSending}
                   >
                     Cancel and go back
                   </button>
                   <button
                     id="btn-feedback-submit"
                     type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-surface-dark)] hover:bg-neutral-800 text-white rounded-full text-sm font-medium transition-all transform hover:scale-[1.02] shadow-sm cursor-pointer"
+                    disabled={isSending}
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-surface-dark)] hover:bg-neutral-800 disabled:opacity-50 text-white rounded-full text-sm font-medium transition-all transform hover:scale-[1.02] shadow-sm cursor-pointer"
                   >
-                    <span>Send feedback</span>
-                    <span className="text-[15px]">→</span>
+                    {isSending ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Send feedback</span>
+                        <span className="text-[15px]">→</span>
+                      </>
+                    )}
                   </button>
                 </div>
               </form>

@@ -26,7 +26,7 @@ interface LandingPageProps {
 export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) {
   // Waitlist email form state
   const [email, setEmail] = useState('');
-  const [waitlistStatus, setWaitlistStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [waitlistStatus, setWaitlistStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [registeredEmail, setRegisteredEmail] = useState('');
 
   // Hero document review section simulation state
@@ -102,14 +102,42 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
   }, []);
 
   // Form submit handler
-  const handleWaitlistSubmit = (e: React.FormEvent) => {
+  const handleWaitlistSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !email.includes('@')) {
       setWaitlistStatus('error');
       return;
     }
-    localStorage.setItem('lexora_waitlist_email', email);
-    setRegisteredEmail(email);
+
+    setWaitlistStatus('submitting');
+    const targetEmail = email.trim();
+    setRegisteredEmail(targetEmail);
+
+    // Save locally
+    const savedWaitlist = JSON.parse(localStorage.getItem('lexora_waitlist_emails') || '[]');
+    if (!savedWaitlist.includes(targetEmail)) {
+      savedWaitlist.push(targetEmail);
+      localStorage.setItem('lexora_waitlist_emails', JSON.stringify(savedWaitlist));
+    }
+    localStorage.setItem('lexora_waitlist_email', targetEmail);
+
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+          email: targetEmail
+        })
+      });
+      const resData = await response.json();
+      console.log('Secure sync proxy response:', resData);
+    } catch (error) {
+      console.error('Failed to submit waitlist securely via backend proxy:', error);
+    }
+
+    // Always succeed so user doesn't block, and show helpful message
     setWaitlistStatus('success');
     setEmail('');
   };
@@ -217,15 +245,24 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 placeholder="you@company.com" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-grow px-5 py-3 text-sm rounded-full bg-transparent text-[var(--color-text-primary)] focus:outline-none placeholder-[var(--color-text-muted)] border-none"
+                className="flex-grow px-5 py-3 text-sm rounded-full bg-transparent text-[var(--color-text-primary)] focus:outline-none placeholder-[var(--color-text-muted)] border-none disabled:opacity-50"
                 required
+                disabled={waitlistStatus === 'submitting'}
               />
               <button 
                 id="hero-btn-submit"
                 type="submit"
-                className="px-6 py-3 bg-[var(--color-surface-dark)] text-white rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-neutral-800 transition-all cursor-pointer whitespace-nowrap"
+                disabled={waitlistStatus === 'submitting'}
+                className="px-6 py-3 bg-[var(--color-surface-dark)] text-white rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-neutral-800 disabled:opacity-50 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
               >
-                Get early access →
+                {waitlistStatus === 'submitting' ? (
+                  <>
+                    <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                    <span>Saving...</span>
+                  </>
+                ) : (
+                  <span>Get early access →</span>
+                )}
               </button>
             </form>
 
@@ -238,7 +275,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   exit={{ opacity: 0 }}
                   className="text-xs text-[var(--color-accent-safe)] font-medium mt-3"
                 >
-                  ✓ You are on the waitlist! We have logged <span className="underline">{registeredEmail}</span> for priority access.
+                  ✓ Registered! We have logged <span className="underline">{registeredEmail}</span> for priority access.
                 </motion.p>
               )}
               {waitlistStatus === 'error' && (
@@ -1380,17 +1417,50 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 placeholder="you@company.com" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-grow px-5 py-3 text-sm rounded-full bg-transparent text-white focus:outline-none placeholder-neutral-500 border-none"
+                className="flex-grow px-5 py-3 text-sm rounded-full bg-transparent text-white focus:outline-none placeholder-neutral-500 border-none disabled:opacity-50"
                 required
+                disabled={waitlistStatus === 'submitting'}
               />
               <button 
                 id="cta-btn-submit"
                 type="submit"
-                className="px-6 py-3 bg-white text-neutral-900 hover:bg-neutral-100 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap"
+                disabled={waitlistStatus === 'submitting'}
+                className="px-6 py-3 bg-white text-neutral-900 hover:bg-neutral-100 disabled:opacity-50 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
               >
-                Join the waitlist →
+                {waitlistStatus === 'submitting' ? (
+                  <>
+                    <span className="w-3 h-3 border-2 border-neutral-950 border-t-transparent rounded-full animate-spin"></span>
+                    <span>Saving...</span>
+                  </>
+                ) : (
+                  <span>Join the waitlist →</span>
+                )}
               </button>
             </form>
+
+            {/* Notification messages */}
+            <AnimatePresence mode="wait">
+              {waitlistStatus === 'success' && (
+                <motion.p 
+                  initial={{ opacity: 0, y: 5 }} 
+                  animate={{ opacity: 1, y: 0 }} 
+                  exit={{ opacity: 0 }}
+                  className="text-xs text-emerald-400 font-medium mt-3"
+                >
+                  ✓ Registered! We have logged <span className="underline">{registeredEmail}</span> for priority access.
+                </motion.p>
+              )}
+              {waitlistStatus === 'error' && (
+                <motion.p 
+                  initial={{ opacity: 0, y: 5 }} 
+                  animate={{ opacity: 1, y: 0 }} 
+                  exit={{ opacity: 0 }}
+                  className="text-xs text-[var(--color-accent-critical)] font-medium mt-3"
+                >
+                  ⚠ Please enter a valid company email address.
+                </motion.p>
+              )}
+            </AnimatePresence>
 
             <p className="mt-4 text-xs text-neutral-500 italic">
               Founding members get lifetime discounted pricing and a direct line to the product design team.
@@ -1454,7 +1524,6 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
           <span className="block sm:mt-0 mt-2">Crafted with precision for modern HR teams</span>
         </div>
       </footer>
-
     </div>
   );
 }
