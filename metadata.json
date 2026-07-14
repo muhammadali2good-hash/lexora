@@ -1,0 +1,6 @@
+{
+  "name": "Lexora",
+  "description": "An AI compliance intelligence layer for HR teams that reviews every HR document for tone, risk, and policy alignment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
