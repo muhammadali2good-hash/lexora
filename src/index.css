@@ -5,20 +5,21 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   
-  --color-bg-primary: #F7F4EF;
-  --color-bg-secondary: #F2EEE7;
-  --color-surface-card: #FCFAF6;
-  --color-surface-dark: #171512;
-  --color-border-subtle: rgba(20, 18, 14, 0.07);
-  --color-text-primary: #1A1814;
-  --color-text-secondary: #6E6A62;
-  --color-text-muted: #9C9788;
+  --color-bg-primary: #F8F6F2;
+  --color-bg-secondary: #FCFBF9;
+  --color-surface-card: #FFFFFF;
+  --color-surface-dark: #181818;
+  --color-border-subtle: #E8E4DD;
+  --color-text-primary: #1D1D1F;
+  --color-text-secondary: #6D6A65;
+  --color-text-muted: #9E9A94;
   --color-accent-safe: #3FA66E;
   --color-accent-warning: #E3A94A;
   --color-accent-critical: #E2685C;
-  --color-accent-ai-glow: #7FB2FF;
+  --color-accent-ai-glow: #F6E5B8;
+  --color-accent-ai-glow-secondary: #EEDBA6;
   
-  --animate-orb-breathe: orb-breathe 6s ease-in-out infinite;
+  --animate-orb-breathe: orb-breathe 8s ease-in-out infinite;
 }
 
 @keyframes orb-breathe {

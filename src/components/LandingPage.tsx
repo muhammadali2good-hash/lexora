@@ -7,7 +7,8 @@ import React, { useState, useEffect } from 'react';
 import { 
   Shield, ArrowRight, CheckCircle, AlertTriangle, AlertCircle, 
   Search, Sliders, RefreshCw, FileText, CheckCircle2, 
-  BookOpen, HelpCircle, Download, Network, Clock, Check
+  BookOpen, HelpCircle, Download, Network, Clock, Check,
+  Menu, X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -24,6 +25,9 @@ interface LandingPageProps {
 }
 
 export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) {
+  // Mobile menu responsive state
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   // Waitlist email form state
   const [email, setEmail] = useState('');
   const [waitlistStatus, setWaitlistStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -181,71 +185,143 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
   return (
     <div id="lexora-landing" className="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] font-sans antialiased selection:bg-neutral-200">
       
-      {/* 1. Nav (Sticky) */}
-      <header id="landing-header" className="sticky top-0 z-50 bg-[var(--color-bg-primary)]/80 backdrop-blur-md border-b border-[var(--color-border-subtle)] transition-all">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      {/* 1. Nav (Sticky & Floating Pill) */}
+      <div id="landing-header-container" className="sticky top-6 z-50 max-w-5xl mx-auto px-4 w-full transition-all duration-300">
+        <header id="landing-header" className="bg-white/70 backdrop-blur-[24px] border border-[var(--color-border-subtle)] rounded-full px-5 py-2.5 flex items-center justify-between shadow-[0_8px_32px_rgba(20,18,14,0.04)]">
           {/* Logo & Wordmark */}
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 flex items-center justify-center">
-              <svg className="w-7 h-7 stroke-[var(--color-text-primary)] fill-none stroke-[1.5]" viewBox="0 0 24 24">
+          <div className="flex items-center gap-2.5 pl-1.5">
+            <div className="w-7 h-7 flex items-center justify-center">
+              <svg className="w-6 h-6 stroke-[var(--color-text-primary)] fill-none stroke-[1.5]" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
             </div>
-            <span className="font-sans font-bold tracking-[0.2em] text-base uppercase">Lexora</span>
+            <span className="font-sans font-bold tracking-[0.25em] text-[13px] uppercase text-[var(--color-text-primary)]">Lexora</span>
           </div>
 
           {/* Center Links */}
-          <nav className="hidden md:flex items-center gap-8 text-xs font-semibold tracking-wider text-[var(--color-text-secondary)] uppercase">
-            <a href="#pipeline-section" className="hover:text-[var(--color-text-primary)] transition-colors">Product</a>
-            <a href="#score-section" className="hover:text-[var(--color-text-primary)] transition-colors">Intelligence</a>
-            <a href="#grounding-section" className="hover:text-[var(--color-text-primary)] transition-colors">Practice</a>
-            <a href="#audit-section" className="hover:text-[var(--color-text-primary)] transition-colors">Resources</a>
+          <nav className="hidden md:flex items-center gap-7 text-[10px] font-bold tracking-widest text-[var(--color-text-secondary)] uppercase">
+            <a href="#pipeline-section" className="hover:text-[var(--color-text-primary)] transition-colors duration-200">Product</a>
+            <a href="#score-section" className="hover:text-[var(--color-text-primary)] transition-colors duration-200">Intelligence</a>
+            <a href="#grounding-section" className="hover:text-[var(--color-text-primary)] transition-colors duration-200">Practice</a>
+            <a href="#audit-section" className="hover:text-[var(--color-text-primary)] transition-colors duration-200">Resources</a>
           </nav>
 
-          {/* Action button */}
-          <div>
+          {/* Action button & Mobile Hamburger Toggle */}
+          <div className="flex items-center gap-2 pr-1">
             <button 
               id="nav-btn-feedback"
               onClick={onNavigateToFeedback}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--color-surface-dark)] text-white hover:bg-neutral-800 rounded-full text-xs font-semibold uppercase tracking-wider transition-all transform hover:scale-[1.02] cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--color-surface-dark)] text-white hover:bg-neutral-850 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 transform hover:scale-[1.02] cursor-pointer shadow-sm"
             >
-              <span>Suggest an improvement</span>
-              <span className="text-[14px]">→</span>
+              <span>Suggest improvement</span>
+              <span className="text-[12px] leading-none">→</span>
+            </button>
+
+            {/* Hamburger Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)] rounded-full transition-colors md:hidden focus:outline-none focus:ring-1 focus:ring-stone-400"
+              aria-label="Toggle Menu"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5 stroke-[2]" />
+              ) : (
+                <Menu className="w-5 h-5 stroke-[2]" />
+              )}
             </button>
           </div>
-        </div>
-      </header>
+        </header>
+
+        {/* Floating Mobile Dropdown Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="absolute top-full left-4 right-4 mt-3 bg-white/95 backdrop-blur-[24px] border border-[var(--color-border-subtle)] rounded-[24px] p-6 shadow-[0_16px_40px_rgba(20,18,14,0.08)] md:hidden z-50 flex flex-col gap-5 text-center"
+            >
+              <nav className="flex flex-col gap-4 text-xs font-bold tracking-widest text-[var(--color-text-secondary)] uppercase">
+                <a 
+                  href="#pipeline-section" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 hover:text-[var(--color-text-primary)] transition-colors"
+                >
+                  Product
+                </a>
+                <a 
+                  href="#score-section" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 hover:text-[var(--color-text-primary)] transition-colors"
+                >
+                  Intelligence
+                </a>
+                <a 
+                  href="#grounding-section" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 hover:text-[var(--color-text-primary)] transition-colors"
+                >
+                  Practice
+                </a>
+                <a 
+                  href="#audit-section" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 hover:text-[var(--color-text-primary)] transition-colors"
+                >
+                  Resources
+                </a>
+              </nav>
+              <div className="pt-4 border-t border-[var(--color-border-subtle)] flex flex-col gap-3">
+                <button 
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onNavigateToFeedback();
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 bg-[var(--color-surface-dark)] text-white hover:bg-neutral-900 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all shadow-sm cursor-pointer"
+                >
+                  <span>Suggest improvement</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* Section 1 — Hero */}
-      <section id="hero-section" className="relative pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden px-6">
+      <section id="hero-section" className="relative pt-24 pb-36 md:pt-32 md:pb-44 overflow-hidden px-6">
+        {/* Soft radial ambient cream glow */}
+        <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full bg-[var(--color-accent-ai-glow)]/35 blur-[130px] pointer-events-none"></div>
+
         <div className="max-w-5xl mx-auto text-center relative z-10">
           
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)] rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-[var(--color-border-subtle)] rounded-full mb-8 shadow-[0_2px_8px_rgba(20,18,14,0.01)]">
             <span className="w-1.5 h-1.5 bg-[var(--color-accent-safe)] rounded-full animate-ping"></span>
-            <span className="text-[10px] uppercase tracking-widest font-bold text-[var(--color-text-muted)]">Introducing Lexora HR</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-secondary)]">Introducing Lexora HR</span>
           </div>
 
           {/* Headline pairing upright + italic */}
-          <h1 className="font-serif text-5xl md:text-7xl font-normal text-[var(--color-text-primary)] tracking-tight leading-[1.08] max-w-4xl mx-auto">
-            Confidence <span className="italic font-normal">before you press</span> send.
+          <h1 className="font-serif text-[46px] md:text-[80px] font-light text-[var(--color-text-primary)] tracking-tight leading-[1.05] max-w-4xl mx-auto">
+            Confidence <span className="italic font-light">before you press</span> send.
           </h1>
 
           {/* Subheading */}
-          <p className="mt-6 text-lg md:text-xl text-[var(--color-text-secondary)] max-w-2xl mx-auto font-sans leading-relaxed">
+          <p className="mt-6 text-[16px] md:text-[18px] text-[var(--color-text-secondary)] max-w-xl mx-auto font-sans leading-relaxed">
             Lexora is the AI compliance intelligence layer that reviews every HR document — for tone, risk, and policy alignment — before it ever reaches an employee.
           </p>
 
           {/* Waitlist Early Access Form */}
-          <div className="mt-10 max-w-md mx-auto">
-            <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-2.5 p-1.5 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-full shadow-sm">
+          <div className="mt-12 max-w-md mx-auto relative z-20">
+            <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-2 p-1.5 bg-white border border-[var(--color-border-subtle)] rounded-[20px] sm:rounded-full shadow-[0_8px_30px_rgba(20,18,14,0.02)] focus-within:shadow-[0_8px_30px_rgba(20,18,14,0.04)] focus-within:border-stone-300 transition-all duration-300">
               <input 
                 id="hero-email-input"
                 type="email" 
                 placeholder="you@company.com" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-grow px-5 py-3 text-sm rounded-full bg-transparent text-[var(--color-text-primary)] focus:outline-none placeholder-[var(--color-text-muted)] border-none disabled:opacity-50"
+                className="flex-grow px-5 py-3 text-sm rounded-[14px] sm:rounded-full bg-stone-50/70 sm:bg-transparent text-[var(--color-text-primary)] focus:outline-none placeholder-[var(--color-text-muted)] border-none disabled:opacity-50 font-sans font-medium"
                 required
                 disabled={waitlistStatus === 'submitting'}
               />
@@ -253,7 +329,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 id="hero-btn-submit"
                 type="submit"
                 disabled={waitlistStatus === 'submitting'}
-                className="px-6 py-3 bg-[var(--color-surface-dark)] text-white rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-neutral-800 disabled:opacity-50 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
+                className="px-6 py-3 bg-[var(--color-surface-dark)] text-white rounded-[14px] sm:rounded-full text-xs font-bold uppercase tracking-wider hover:bg-neutral-900 disabled:opacity-50 transition-all duration-300 transform hover:scale-[1.02] cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 shadow-sm"
               >
                 {waitlistStatus === 'submitting' ? (
                   <>
@@ -290,18 +366,18 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               )}
             </AnimatePresence>
 
-            <p className="mt-3 text-xs text-[var(--color-text-muted)]">
+            <p className="mt-3.5 text-xs text-[var(--color-text-muted)]">
               No spam, cancel anytime · Trusted by compliance teams building the future
             </p>
           </div>
 
           {/* Centerpiece Visual: Floating Interactive Analysis Mockup Card */}
-          <div className="mt-16 md:mt-24 relative max-w-4xl mx-auto">
+          <div className="mt-20 md:mt-28 relative max-w-4xl mx-auto">
             {/* Background glowing engine orb */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-[#7FB2FF] opacity-15 blur-3xl animate-orb-breathe pointer-events-none"></div>
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full bg-gradient-to-tr from-[var(--color-accent-ai-glow)] to-[var(--color-accent-ai-glow-secondary)] opacity-40 blur-[110px] animate-orb-breathe pointer-events-none"></div>
             
             {/* The Floating Document Analysis Card */}
-            <div className="relative bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-6 md:p-8 shadow-[0_30px_70px_rgba(20,18,14,0.06)] text-left z-10 overflow-hidden">
+            <div className="relative bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-8 md:p-10 shadow-[0_30px_70px_rgba(20,18,14,0.03),0_10px_20px_rgba(20,18,14,0.01)] text-left z-10 overflow-hidden">
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-[var(--color-border-subtle)] text-[10px] tracking-widest font-bold text-[var(--color-text-muted)] uppercase">
                 <span>HR POLICY REVIEW — HANDBOOK UPDATE</span>
                 <span className="flex items-center gap-1.5 bg-amber-50 text-[var(--color-accent-warning)] px-2.5 py-1 rounded-full">
@@ -381,8 +457,8 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               </div>
             </div>
 
-            {/* Floating Stats Chips around the card */}
-            <div id="stat-chip-1" className="absolute -top-6 -left-4 md:-left-12 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-full px-4 py-2.5 shadow-[0_10px_30px_rgba(20,18,14,0.03)] text-left flex items-center gap-2.5 z-20 hover:scale-105 transition-transform duration-300">
+            {/* Floating Stats Chips around the card (hidden on very small screens to avoid horizontal overflow) */}
+            <div id="stat-chip-1" className="absolute -top-6 -left-4 md:-left-12 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-full px-4 py-2.5 shadow-[0_10px_30px_rgba(20,18,14,0.03)] text-left hidden sm:flex items-center gap-2.5 z-20 hover:scale-105 transition-transform duration-300">
               <div className="w-2.5 h-2.5 rounded-full bg-indigo-400"></div>
               <div>
                 <p className="text-[14px] font-mono font-semibold tracking-tight leading-none">
@@ -392,7 +468,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               </div>
             </div>
 
-            <div id="stat-chip-2" className="absolute -bottom-6 -right-2 md:-right-8 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-full px-4 py-2.5 shadow-[0_10px_30px_rgba(20,18,14,0.03)] text-left flex items-center gap-2.5 z-20 hover:scale-105 transition-transform duration-300">
+            <div id="stat-chip-2" className="absolute -bottom-6 -right-2 md:-right-8 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-full px-4 py-2.5 shadow-[0_10px_30px_rgba(20,18,14,0.03)] text-left hidden sm:flex items-center gap-2.5 z-20 hover:scale-105 transition-transform duration-300">
               <div className="w-2.5 h-2.5 rounded-full bg-[var(--color-accent-critical)]"></div>
               <div>
                 <p className="text-[14px] font-mono font-semibold tracking-tight leading-none">
@@ -407,6 +483,31 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               <div>
                 <p className="text-[14px] font-mono font-semibold tracking-tight leading-none">1.4s</p>
                 <p className="text-[9px] text-[var(--color-text-muted)] uppercase tracking-wider mt-0.5">Avg response time</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile inline stats chips (only rendered on extra small screens instead of floating absolute chips) */}
+          <div className="sm:hidden flex flex-wrap gap-3 mt-6 justify-center">
+            <div className="bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-full px-4 py-2 shadow-sm text-left flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-indigo-400"></div>
+              <div>
+                <span className="text-xs font-mono font-bold tracking-tight text-[var(--color-text-primary)]">{documentsCounter.toLocaleString()}</span>
+                <span className="text-[8px] text-[var(--color-text-muted)] uppercase tracking-wider ml-1.5">reviewed</span>
+              </div>
+            </div>
+            <div className="bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-full px-4 py-2 shadow-sm text-left flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-[var(--color-accent-critical)]"></div>
+              <div>
+                <span className="text-xs font-mono font-bold tracking-tight text-[var(--color-text-primary)]">{risksCounter.toLocaleString()}</span>
+                <span className="text-[8px] text-[var(--color-text-muted)] uppercase tracking-wider ml-1.5">risks flagged</span>
+              </div>
+            </div>
+            <div className="bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-full px-4 py-2 shadow-sm text-left flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-[var(--color-accent-safe)]"></div>
+              <div>
+                <span className="text-xs font-mono font-bold tracking-tight text-[var(--color-text-primary)]">1.4s</span>
+                <span className="text-[8px] text-[var(--color-text-muted)] uppercase tracking-wider ml-1.5">response</span>
               </div>
             </div>
           </div>
@@ -450,66 +551,67 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
       </section>
 
       {/* Section 2 — Cost framing */}
-      <section id="cost-framing-section" className="py-20 md:py-28 bg-[var(--color-bg-secondary)] px-6">
-        <div className="max-w-6xl mx-auto">
+      <section id="cost-framing-section" className="py-32 md:py-40 bg-[var(--color-bg-secondary)] px-6 relative">
+        <div className="absolute right-1/4 top-1/2 w-96 h-96 rounded-full bg-[var(--color-accent-ai-glow)]/15 blur-[120px] pointer-events-none"></div>
+        <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="max-w-3xl mb-16">
-            <span className="text-[11px] uppercase tracking-widest font-bold text-[var(--color-text-muted)] block mb-3">The Liability Margin</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-normal tracking-tight text-[var(--color-text-primary)] leading-tight">
-              One sentence can cost <span className="italic font-normal">£1.2M.</span>
+          <div className="max-w-xl mb-20 text-left">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-muted)] block mb-3">The Liability Margin</span>
+            <h2 className="font-serif text-4xl md:text-[56px] font-light tracking-tight text-[var(--color-text-primary)] leading-[1.1]">
+              One sentence can cost <span className="italic">£1.2M.</span>
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed">
+            <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
               Tribunal exposure hides inside language that felt fine when written. Lexora reads every draft the way a specialist employment lawyer would — sentence by sentence.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             {/* Left Card: Input with highlights */}
-            <div className="bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-sm">
+            <div className="bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-5 sm:p-8 md:p-10 flex flex-col justify-between shadow-[0_16px_40px_rgba(20,18,14,0.015)]">
               <div>
-                <div className="flex justify-between items-center pb-4 mb-6 border-b border-[var(--color-border-subtle)]">
+                <div className="flex justify-between items-center pb-5 mb-6 border-b border-[var(--color-border-subtle)]">
                   <span className="text-[10px] font-bold tracking-widest text-[var(--color-text-muted)] uppercase">COMPLIANCE REVIEW — DRAFT OFFER LETTER</span>
-                  <span className="text-xs text-[var(--color-accent-critical)] font-semibold flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[var(--color-accent-critical)]"></span>
+                  <span className="text-xs text-[var(--color-accent-critical)] font-bold flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-critical)] animate-pulse"></span>
                     High Exposure
                   </span>
                 </div>
 
-                <div className="font-serif text-[18px] md:text-[20px] leading-relaxed text-[var(--color-text-primary)] space-y-4">
+                <div className="font-serif text-[18px] md:text-[20px] leading-relaxed text-[var(--color-text-primary)] space-y-5">
                   <p>
                     "We are pleased to offer you this leadership role. Please note that during your 
                     <span 
                       onClick={() => setSelectedHighlight('probation')}
-                      className={`cursor-pointer px-1 py-0.5 rounded transition-all duration-200 ${selectedHighlight === 'probation' ? 'bg-amber-100 ring-2 ring-amber-400' : 'bg-amber-50 hover:bg-amber-100'}`}
+                      className={`cursor-pointer px-1.5 py-0.5 rounded transition-all duration-200 font-normal ${selectedHighlight === 'probation' ? 'bg-amber-100/70 ring-1 ring-amber-300' : 'bg-amber-50 hover:bg-amber-100/70'}`}
                     >
                       initial probation period of six months
                     </span>
                     , the company reserves the absolute right to 
                     <span 
                       onClick={() => setSelectedHighlight('termination')}
-                      className={`cursor-pointer px-1 py-0.5 rounded transition-all duration-200 ${selectedHighlight === 'termination' ? 'bg-red-100 ring-2 ring-red-400' : 'bg-red-50 hover:bg-red-100'}`}
+                      className={`cursor-pointer px-1.5 py-0.5 rounded transition-all duration-200 font-normal ${selectedHighlight === 'termination' ? 'bg-red-100/70 ring-1 ring-red-300' : 'bg-red-50 hover:bg-red-100/70'}`}
                     >
                       terminate employment immediately without notice
                     </span>
                      for underperformance."
                   </p>
-                  <p className="text-sm font-sans text-[var(--color-text-secondary)] italic">
+                  <p className="text-xs font-sans text-[var(--color-text-muted)] leading-relaxed italic">
                     * Click the highlighted phrases above to see Lexora's legal reasoning and real-time handbook citations on the right.
                   </p>
                 </div>
               </div>
 
               {/* Exposure tags */}
-              <div className="mt-8 pt-6 border-t border-[var(--color-border-subtle)] flex flex-wrap gap-4">
-                <div className="flex items-center gap-2 bg-red-50 text-[var(--color-accent-critical)] px-3 py-1.5 rounded-full text-xs font-semibold">
+              <div className="mt-10 pt-6 border-t border-[var(--color-border-subtle)] flex flex-wrap gap-3">
+                <div className="flex items-center gap-2 bg-red-50 text-[var(--color-accent-critical)] px-3.5 py-1.5 rounded-full text-xs font-bold">
                   <AlertCircle className="w-3.5 h-3.5" />
                   <span>Bias risk: 3</span>
                 </div>
-                <div className="flex items-center gap-2 bg-amber-50 text-[var(--color-accent-warning)] px-3 py-1.5 rounded-full text-xs font-semibold">
+                <div className="flex items-center gap-2 bg-amber-50 text-[var(--color-accent-warning)] px-3.5 py-1.5 rounded-full text-xs font-bold">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>Legal risk: 2</span>
                 </div>
-                <div className="flex items-center gap-2 bg-stone-100 text-[var(--color-text-secondary)] px-3 py-1.5 rounded-full text-xs font-semibold">
+                <div className="flex items-center gap-2 bg-stone-50 border border-stone-100 text-[var(--color-text-secondary)] px-3.5 py-1.5 rounded-full text-xs font-bold">
                   <FileText className="w-3.5 h-3.5" />
                   <span>Missing clause: 4</span>
                 </div>
@@ -517,12 +619,12 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
             </div>
 
             {/* Right Card: Recommendation mapping */}
-            <div className="bg-[var(--color-surface-dark)] border border-stone-800 rounded-2xl p-6 md:p-8 text-neutral-300 flex flex-col justify-between shadow-xl">
+            <div className="bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-5 sm:p-8 md:p-10 flex flex-col justify-between shadow-[0_16px_40px_rgba(20,18,14,0.015)]">
               <div>
-                <div className="flex justify-between items-center pb-4 mb-6 border-b border-stone-800">
-                  <span className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase">LEXORA RE-WRITE & COMPLIANCE VERDICT</span>
-                  <span className="text-xs text-[var(--color-accent-safe)] font-semibold flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[var(--color-accent-safe)]"></span>
+                <div className="flex justify-between items-center pb-5 mb-6 border-b border-[var(--color-border-subtle)]">
+                  <span className="text-[10px] font-bold tracking-widest text-[var(--color-text-muted)] uppercase">LEXORA RE-WRITE & COMPLIANCE VERDICT</span>
+                  <span className="text-xs text-[var(--color-accent-safe)] font-bold flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-safe)]"></span>
                     Ready (92% Confidence)
                   </span>
                 </div>
@@ -536,15 +638,15 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                       exit={{ opacity: 0 }}
                       className="space-y-4"
                     >
-                      <span className="text-[10px] font-semibold tracking-wider text-[var(--color-accent-warning)] uppercase bg-amber-950/40 border border-amber-900 px-2.5 py-1 rounded-full">
+                      <span className="text-[10px] font-bold tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
                         AMBER RISK: PROBATION OVER-REACH
                       </span>
-                      <h4 className="font-serif text-xl text-white">Handbook Discrepancy & Statutory Minimum</h4>
-                      <p className="text-xs leading-relaxed text-neutral-400">
+                      <h4 className="font-serif text-xl text-[var(--color-text-primary)] font-normal">Handbook Discrepancy & Statutory Minimum</h4>
+                      <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
                         "Your company handbook (§3.1) sets probation at three months, not six. Standardizing this without an explicit variance trigger creates contract inconsistency which employees can challenge pre-commencement."
                       </p>
-                      <div className="bg-neutral-900 border border-neutral-800 p-4 rounded-xl text-xs font-mono space-y-1.5 text-neutral-300">
-                        <span className="text-[var(--color-accent-safe)] font-semibold block mb-1">✓ RECOMMENDED ADJUSTMENT:</span>
+                      <div className="bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)] p-5 rounded-2xl text-xs font-mono space-y-1.5 text-[var(--color-text-primary)]">
+                        <span className="text-[var(--color-accent-safe)] font-bold block mb-1">✓ RECOMMENDED ADJUSTMENT:</span>
                         "initial probationary period of three months (subject to extension as outlined in §3.1 of the Employee Handbook)"
                       </div>
                     </motion.div>
@@ -558,15 +660,15 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                       exit={{ opacity: 0 }}
                       className="space-y-4"
                     >
-                      <span className="text-[10px] font-semibold tracking-wider text-[var(--color-accent-critical)] uppercase bg-red-950/40 border border-red-900 px-2.5 py-1 rounded-full">
+                      <span className="text-[10px] font-bold tracking-wider text-red-800 bg-red-50 border border-red-200 px-3 py-1 rounded-full">
                         CRITICAL RISK: NOTICE EXCLUSION
                       </span>
-                      <h4 className="font-serif text-xl text-white">Tribunal Notice Requirements Violations</h4>
-                      <p className="text-xs leading-relaxed text-neutral-400">
+                      <h4 className="font-serif text-xl text-[var(--color-text-primary)] font-normal">Tribunal Notice Requirements Violations</h4>
+                      <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
                         "Under common law and Section 86 of the Employment Rights Act 1996, immediately terminating for underperformance without notice is legally unenforceable unless direct gross misconduct is proven. This clause exposes you to direct unfair dismissal claims."
                       </p>
-                      <div className="bg-neutral-900 border border-neutral-800 p-4 rounded-xl text-xs font-mono space-y-1.5 text-neutral-300">
-                        <span className="text-[var(--color-accent-safe)] font-semibold block mb-1">✓ RECOMMENDED ADJUSTMENT:</span>
+                      <div className="bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)] p-5 rounded-2xl text-xs font-mono space-y-1.5 text-[var(--color-text-primary)]">
+                        <span className="text-[var(--color-accent-safe)] font-bold block mb-1">✓ RECOMMENDED ADJUSTMENT:</span>
                         "terminate employment during probation by giving one week's written notice, or payment in lieu of notice, as governed by local regulatory guidelines."
                       </div>
                     </motion.div>
@@ -577,7 +679,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                       key="default-details"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="text-center py-12 text-neutral-500 text-sm"
+                      className="text-center py-16 text-[var(--color-text-muted)] text-xs font-sans leading-relaxed"
                     >
                       Click on any highlighted phrase on the left to see the compliance analysis and legal recommendations.
                     </motion.div>
@@ -585,11 +687,11 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 </AnimatePresence>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-stone-800 text-[11px] text-neutral-400 flex items-center justify-between">
+              <div className="mt-10 pt-6 border-t border-[var(--color-border-subtle)] text-[10px] text-[var(--color-text-muted)] flex items-center justify-between font-bold uppercase tracking-wider">
                 <span>Grounded in your handbook & statutes</span>
                 <button 
                   onClick={() => setSelectedHighlight(selectedHighlight === 'probation' ? 'termination' : 'probation')}
-                  className="text-xs font-bold text-white hover:underline focus:outline-none flex items-center gap-1.5"
+                  className="text-[10px] font-bold text-[var(--color-text-primary)] hover:underline focus:outline-none flex items-center gap-1.5"
                 >
                   <span>Toggle highlight</span>
                   <RefreshCw className="w-3 h-3 animate-spin-slow" />
@@ -602,21 +704,22 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
       </section>
 
       {/* Section 3 — Five-stage pipeline */}
-      <section id="pipeline-section" className="py-20 md:py-28 px-6">
-        <div className="max-w-6xl mx-auto">
+      <section id="pipeline-section" className="py-32 md:py-40 px-6 relative">
+        <div className="absolute left-1/3 top-1/4 w-[500px] h-[500px] rounded-full bg-[var(--color-accent-ai-glow)]/20 blur-[130px] pointer-events-none"></div>
+        <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="max-w-3xl mb-12 text-center md:text-left">
-            <span className="text-[11px] uppercase tracking-widest font-bold text-[var(--color-text-muted)] block mb-3">Processing Pipeline</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-normal tracking-tight text-[var(--color-text-primary)] leading-tight">
-              The document goes in. <span className="italic font-normal">Confidence comes out.</span>
+          <div className="max-w-xl mb-16 text-left">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-muted)] block mb-3">Processing Pipeline</span>
+            <h2 className="font-serif text-4xl md:text-[56px] font-light tracking-tight text-[var(--color-text-primary)] leading-[1.1]">
+              The document goes in. <span className="italic">Confidence comes out.</span>
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
+            <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
               Every draft passes through five compliance steps — grounded, cited, and auditable at every step of the vetting cycle. Click each stage to explore the telemetry.
             </p>
           </div>
 
           {/* Clickable horizontal stepper */}
-          <div className="border-b border-[var(--color-border-subtle)] mb-12 overflow-x-auto">
+          <div className="border-b border-[var(--color-border-subtle)] mb-14 overflow-x-auto">
             <div className="flex md:grid md:grid-cols-5 min-w-[640px] text-center">
               {PIPELINE_STEPS.map((step) => {
                 const isActive = step.id === activeStepId;
@@ -625,12 +728,12 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                     key={step.id}
                     id={`pipeline-step-${step.id}`}
                     onClick={() => setActiveStepId(step.id)}
-                    className={`pb-4 pt-2 border-b-2 font-mono text-sm tracking-widest flex flex-col items-center gap-1.5 transition-all focus:outline-none ${isActive ? 'border-[var(--color-surface-dark)] text-[var(--color-text-primary)] font-bold' : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]'}`}
+                    className={`pb-4 pt-2 border-b-2 font-mono text-[11px] tracking-widest flex flex-col items-center gap-1.5 transition-all focus:outline-none ${isActive ? 'border-[var(--color-surface-dark)] text-[var(--color-text-primary)] font-bold' : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]'}`}
                   >
-                    <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-stone-100">
+                    <span className={`text-[9px] uppercase font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-[var(--color-surface-dark)] text-white' : 'bg-stone-50 border border-stone-100 text-[var(--color-text-muted)]'}`}>
                       {step.id}
                     </span>
-                    <span className="text-xs uppercase font-sans font-semibold">{step.name}</span>
+                    <span className="text-[10px] uppercase font-sans font-bold tracking-wider">{step.name}</span>
                   </button>
                 );
               })}
@@ -640,7 +743,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
           {/* Stepper details */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Step Left card */}
-            <div className="lg:col-span-7 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-8 shadow-sm">
+            <div className="lg:col-span-7 bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-5 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(20,18,14,0.015)]">
               <AnimatePresence mode="wait">
                 {PIPELINE_STEPS.map((step) => {
                   if (step.id !== activeStepId) return null;
@@ -658,9 +761,9 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                           <span className="text-[10px] tracking-widest font-bold text-[var(--color-text-muted)] uppercase">STAGE {step.id} / 05</span>
                           <h3 className="font-serif text-3xl font-normal text-[var(--color-text-primary)] mt-1">{step.title}</h3>
                         </div>
-                        <div className="bg-stone-50 border border-[var(--color-border-subtle)] rounded-xl px-4 py-2 text-right">
+                        <div className="bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)] rounded-2xl px-4 py-2 text-right shadow-[0_2px_8px_rgba(20,18,14,0.01)]">
                           <span className="text-[9px] text-[var(--color-text-muted)] uppercase block font-semibold">{step.statLabel}</span>
-                          <span className="font-mono text-xs font-bold text-neutral-800">{step.statVal}</span>
+                          <span className="font-mono text-xs font-bold text-[var(--color-text-primary)]">{step.statVal}</span>
                         </div>
                       </div>
 
@@ -685,39 +788,39 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               </AnimatePresence>
             </div>
 
-            {/* Step Right verdict card (Static / Contextual) */}
-            <div className="lg:col-span-5 bg-[var(--color-surface-dark)] border border-stone-800 rounded-2xl p-8 text-neutral-300 shadow-xl self-stretch flex flex-col justify-between">
+            {/* Step Right verdict card */}
+            <div className="lg:col-span-5 bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-5 sm:p-8 text-[var(--color-text-primary)] shadow-[0_16px_40px_rgba(20,18,14,0.015)] self-stretch flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase">GROUNDING SOURCE COVERAGE</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--color-text-muted)] uppercase block">GROUNDING SOURCE COVERAGE</span>
                 
                 <div className="mt-6 space-y-4">
-                  <div className="flex justify-between items-center text-xs p-3.5 bg-stone-900 rounded-xl border border-stone-800">
-                    <span className="font-medium text-white">Employment Rights Act 1996</span>
-                    <span className="font-mono text-xs text-[var(--color-accent-safe)]">3 clauses</span>
+                  <div className="flex justify-between items-center text-xs p-3.5 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border-subtle)]">
+                    <span className="font-semibold text-[var(--color-text-primary)]">Employment Rights Act 1996</span>
+                    <span className="font-mono text-xs text-[var(--color-accent-safe)] font-bold">3 clauses</span>
                   </div>
-                  <div className="flex justify-between items-center text-xs p-3.5 bg-stone-900 rounded-xl border border-stone-800">
-                    <span className="font-medium text-white">Company Handbook</span>
-                    <span className="font-mono text-xs text-[var(--color-accent-safe)]">4 sections</span>
+                  <div className="flex justify-between items-center text-xs p-3.5 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border-subtle)]">
+                    <span className="font-semibold text-[var(--color-text-primary)]">Company Handbook</span>
+                    <span className="font-mono text-xs text-[var(--color-accent-safe)] font-bold">4 sections</span>
                   </div>
-                  <div className="flex justify-between items-center text-xs p-3.5 bg-stone-900 rounded-xl border border-stone-800">
-                    <span className="font-medium text-white">Recent Case Law (England & Wales)</span>
-                    <span className="font-mono text-xs text-[var(--color-accent-safe)]">1 precedent</span>
+                  <div className="flex justify-between items-center text-xs p-3.5 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border-subtle)]">
+                    <span className="font-semibold text-[var(--color-text-primary)]">Recent Case Law (England & Wales)</span>
+                    <span className="font-mono text-xs text-[var(--color-accent-safe)] font-bold">1 precedent</span>
                   </div>
-                  <div className="flex justify-between items-center text-xs p-3.5 bg-stone-900 rounded-xl border border-stone-800">
-                    <span className="font-medium text-white">Manager Compensation Notes</span>
-                    <span className="font-mono text-xs text-amber-400">1 review</span>
+                  <div className="flex justify-between items-center text-xs p-3.5 bg-[var(--color-bg-secondary)] rounded-2xl border border-[var(--color-border-subtle)]">
+                    <span className="font-semibold text-[var(--color-text-primary)]">Manager Compensation Notes</span>
+                    <span className="font-mono text-xs text-amber-500 font-bold">1 review</span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-8 border-t border-stone-800 mt-8 flex justify-between items-center">
+              <div className="pt-8 border-t border-[var(--color-border-subtle)] mt-8 flex justify-between items-center">
                 <div>
-                  <span className="text-[9px] text-neutral-400 uppercase block font-semibold">Active Integrity Verdict</span>
-                  <span className="font-serif text-xl text-white">Grounded & Defensive</span>
+                  <span className="text-[9px] text-[var(--color-text-muted)] uppercase block font-semibold">Active Integrity Verdict</span>
+                  <span className="font-serif text-xl text-[var(--color-text-primary)] font-normal">Grounded & Defensive</span>
                 </div>
                 <button 
                   onClick={() => alert("Grounding catalog updated. All files match current regulatory updates (v2.6).")}
-                  className="px-4 py-2 bg-stone-800 hover:bg-stone-700 text-white rounded-full text-[11px] font-semibold uppercase tracking-wider transition-colors focus:outline-none cursor-pointer"
+                  className="px-4 py-2 bg-[var(--color-surface-dark)] hover:bg-neutral-900 text-white rounded-full text-[10px] font-bold uppercase tracking-wider transition-all transform hover:scale-[1.02] focus:outline-none cursor-pointer shadow-sm"
                 >
                   Refresh Catalog
                 </button>
@@ -729,15 +832,16 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
       </section>
 
       {/* Section 4 — Compliance score */}
-      <section id="score-section" className="py-20 md:py-28 bg-[var(--color-bg-secondary)] px-6">
-        <div className="max-w-6xl mx-auto">
+      <section id="score-section" className="py-32 md:py-40 bg-[var(--color-bg-secondary)] px-6 relative">
+        <div className="absolute right-1/4 top-1/4 w-[600px] h-[600px] rounded-full bg-[var(--color-accent-ai-glow)]/20 blur-[130px] pointer-events-none"></div>
+        <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="max-w-3xl mb-16">
-            <span className="text-[11px] uppercase tracking-widest font-bold text-[var(--color-text-muted)] block mb-3">The Intelligence Metric</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-normal tracking-tight text-[var(--color-text-primary)] leading-tight">
-              A single number, <span className="italic font-normal">deeply earned.</span>
+          <div className="max-w-xl mb-16 text-left">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-muted)] block mb-3">The Intelligence Metric</span>
+            <h2 className="font-serif text-4xl md:text-[56px] font-light tracking-tight text-[var(--color-text-primary)] leading-[1.1]">
+              A single number, <span className="italic">deeply earned.</span>
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[var(--color-text-secondary)]">
+            <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
               Not a vague risk guess. A weighted composite of tone bias, statutory safety, policy alignment, and tribunal precedents. Adjust the parameters below to see the composite calculation update in real time.
             </p>
           </div>
@@ -745,9 +849,9 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left sliders */}
-            <div className="lg:col-span-7 space-y-8 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-8 shadow-sm">
+            <div className="lg:col-span-7 space-y-8 bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-5 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(20,18,14,0.015)]">
               <div>
-                <h3 className="font-serif text-2xl text-[var(--color-text-primary)] mb-6">Interactive Recalculation Engine</h3>
+                <h3 className="font-serif text-2xl font-normal text-[var(--color-text-primary)] mb-5">Interactive Recalculation Engine</h3>
                 <p className="text-xs text-[var(--color-text-secondary)] mb-6 leading-relaxed">
                   Compliance officers can tweak policy alignment sensitivities. Try moving the sliders to see how tone shifts the defensive index.
                 </p>
@@ -767,7 +871,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   onChange={(e) => setToneScore(Number(e.target.value))}
                   className="w-full h-1 bg-[var(--color-bg-primary)] rounded-lg appearance-none cursor-pointer accent-stone-800"
                 />
-                <p className="text-[10px] text-[var(--color-text-muted)]">Scores below 85% flag automatic warnings for HR review.</p>
+                <p className="text-[10px] text-[var(--color-text-muted)] font-medium">Scores below 85% flag automatic warnings for HR review.</p>
               </div>
 
               {/* Slider 2 */}
@@ -784,7 +888,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   onChange={(e) => setEvidenceCount(Number(e.target.value))}
                   className="w-full h-1 bg-[var(--color-bg-primary)] rounded-lg appearance-none cursor-pointer accent-stone-800"
                 />
-                <p className="text-[10px] text-[var(--color-text-muted)]">Requires referencing company handbook policy and direct manager notes.</p>
+                <p className="text-[10px] text-[var(--color-text-muted)] font-medium">Requires referencing company handbook policy and direct manager notes.</p>
               </div>
 
               {/* Slider 3 */}
@@ -801,29 +905,29 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   onChange={(e) => setPrecedentMatch(Number(e.target.value))}
                   className="w-full h-1 bg-[var(--color-bg-primary)] rounded-lg appearance-none cursor-pointer accent-stone-800"
                 />
-                <p className="text-[10px] text-[var(--color-text-muted)]">Corresponds to tribunal records safety coefficients in employment law databases.</p>
+                <p className="text-[10px] text-[var(--color-text-muted)] font-medium">Corresponds to tribunal records safety coefficients in employment law databases.</p>
               </div>
             </div>
 
             {/* Right Donut chart */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="relative w-72 h-72 flex items-center justify-center bg-[var(--color-surface-card)] rounded-full border border-[var(--color-border-subtle)] shadow-xl">
+            <div className="lg:col-span-5 bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-5 sm:p-8 flex flex-col items-center justify-between shadow-[0_16px_40px_rgba(20,18,14,0.015)] self-stretch">
+              <div className="relative w-52 h-52 sm:w-64 sm:h-64 flex items-center justify-center bg-[var(--color-bg-secondary)] rounded-full border border-[var(--color-border-subtle)] shadow-[0_4px_16px_rgba(20,18,14,0.01)]">
                 
                 {/* SVG circular donut chart */}
-                <svg className="w-56 h-56 transform -rotate-90">
+                <svg className="w-40 h-40 sm:w-52 sm:h-52 transform -rotate-90" viewBox="0 0 208 208">
                   <circle
-                    cx="112"
-                    cy="112"
-                    r="90"
-                    className="stroke-[var(--color-bg-secondary)] fill-none stroke-[10]"
+                    cx="104"
+                    cy="104"
+                    r="84"
+                    className="stroke-stone-100 fill-none stroke-[8]"
                   />
                   <motion.circle
-                    cx="112"
-                    cy="112"
-                    r="90"
-                    className="stroke-[var(--color-accent-safe)] fill-none stroke-[12] stroke-linecap-round"
-                    initial={{ strokeDasharray: '565', strokeDashoffset: '565' }}
-                    animate={{ strokeDashoffset: `${565 - (565 * overallScore) / 100}` }}
+                    cx="104"
+                    cy="104"
+                    r="84"
+                    className="stroke-[var(--color-accent-safe)] fill-none stroke-[10] stroke-linecap-round"
+                    initial={{ strokeDasharray: '527', strokeDashoffset: '527' }}
+                    animate={{ strokeDashoffset: `${527 - (527 * overallScore) / 100}` }}
                     transition={{ duration: 0.8, ease: 'easeOut' }}
                   />
                 </svg>
@@ -835,30 +939,30 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                     key={overallScore}
                     initial={{ scale: 0.9, opacity: 0.8 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="font-serif text-7xl font-bold tracking-tight text-[var(--color-text-primary)]"
+                    className="font-serif text-5xl sm:text-6xl font-bold tracking-tight text-[var(--color-text-primary)]"
                   >
                     {overallScore}
                   </motion.span>
-                  <p className="text-[10px] font-bold text-[var(--color-text-muted)] uppercase tracking-widest mt-1">COMPLIANCE SCORE</p>
-                  <span className={`inline-block mt-2 text-xs font-semibold px-3 py-1 rounded-full ${overallScore >= 80 ? 'bg-emerald-50 text-[var(--color-accent-safe)]' : 'bg-amber-50 text-[var(--color-accent-warning)]'}`}>
-                    {overallScore >= 80 ? 'Defensible to Send' : 'Revision Suggested'}
+                  <p className="text-[9px] font-bold text-[var(--color-text-muted)] uppercase tracking-widest mt-1">COMPLIANCE SCORE</p>
+                  <span className={`inline-block mt-2 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider ${overallScore >= 80 ? 'bg-emerald-50 text-[var(--color-accent-safe)]' : 'bg-amber-50 text-[var(--color-accent-warning)]'}`}>
+                    {overallScore >= 80 ? 'Defensible' : 'Revision Req.'}
                   </span>
                 </div>
               </div>
 
               {/* Details rows below */}
-              <div className="mt-8 w-full max-w-sm space-y-3.5">
+              <div className="mt-8 w-full space-y-3.5">
                 <div className="flex justify-between text-xs py-2 border-b border-[var(--color-border-subtle)]">
-                  <span className="text-[var(--color-text-secondary)]">Tone Index Score</span>
-                  <span className="font-mono font-bold">{toneScore}%</span>
+                  <span className="text-[var(--color-text-secondary)] font-medium">Tone Index Score</span>
+                  <span className="font-mono font-bold text-[var(--color-text-primary)]">{toneScore}%</span>
                 </div>
                 <div className="flex justify-between text-xs py-2 border-b border-[var(--color-border-subtle)]">
-                  <span className="text-[var(--color-text-secondary)]">Evidence Coverage</span>
-                  <span className="font-mono font-bold">{evidenceCount} references verified</span>
+                  <span className="text-[var(--color-text-secondary)] font-medium">Evidence Coverage</span>
+                  <span className="font-mono font-bold text-[var(--color-text-primary)]">{evidenceCount} references verified</span>
                 </div>
-                <div className="flex justify-between text-xs py-2 border-b border-[var(--color-border-subtle)]">
-                  <span className="text-[var(--color-text-secondary)]">Precedent Alignment coefficient</span>
-                  <span className="font-mono font-bold">{precedentMatch}% matched</span>
+                <div className="flex justify-between text-xs py-2">
+                  <span className="text-[var(--color-text-secondary)] font-medium">Precedent Alignment coefficient</span>
+                  <span className="font-mono font-bold text-[var(--color-text-primary)]">{precedentMatch}% matched</span>
                 </div>
               </div>
             </div>
@@ -869,15 +973,16 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
       </section>
 
       {/* Section 5 — Source grounding / network graph */}
-      <section id="grounding-section" className="py-20 md:py-28 px-6">
-        <div className="max-w-6xl mx-auto">
+      <section id="grounding-section" className="py-32 md:py-40 px-6 relative">
+        <div className="absolute left-1/4 top-1/2 w-96 h-96 rounded-full bg-[var(--color-accent-ai-glow)]/25 blur-[120px] pointer-events-none"></div>
+        <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="max-w-3xl mb-16">
-            <span className="text-[11px] uppercase tracking-widest font-bold text-[var(--color-text-muted)] block mb-3">Source Grounding</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-normal tracking-tight text-[var(--color-text-primary)] leading-tight">
-              Every sentence, <span className="italic font-normal">connected to your</span> source of truth.
+          <div className="max-w-xl mb-16 text-left">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-muted)] block mb-3">Source Grounding</span>
+            <h2 className="font-serif text-4xl md:text-[56px] font-light tracking-tight text-[var(--color-text-primary)] leading-[1.1]">
+              Every sentence, <span className="italic">connected to your</span> source of truth.
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[var(--color-text-secondary)]">
+            <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
               Lexora maps every word in your draft back to concrete reference policies, manager guidelines, and federal statutes. Click on nodes in the interactive map below to query the indexed metadata.
             </p>
           </div>
@@ -885,14 +990,14 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             
             {/* Left: SVG Network Graph */}
-            <div className="lg:col-span-7 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-6 shadow-sm flex flex-col justify-between min-h-[380px]">
+            <div className="lg:col-span-7 bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-5 sm:p-8 shadow-[0_16px_40px_rgba(20,18,14,0.015)] flex flex-col justify-between min-h-[380px] relative">
               <div className="text-xs font-semibold text-[var(--color-text-muted)] tracking-wider uppercase mb-4 flex items-center gap-2">
                 <Network className="w-4 h-4 text-[var(--color-text-secondary)]" />
                 <span>INTERACTIVE GROUNDING MAP</span>
               </div>
 
               {/* The SVG Network Diagram */}
-              <div className="relative bg-[var(--color-bg-primary)] rounded-xl border border-[var(--color-border-subtle)] flex-grow overflow-hidden flex items-center justify-center p-4">
+              <div className="relative bg-[var(--color-bg-primary)] rounded-2xl border border-[var(--color-border-subtle)] flex-grow overflow-hidden flex items-center justify-center p-4">
                 <svg viewBox="0 0 500 360" className="w-full max-w-lg h-auto">
                   {/* Lines drawing themselves */}
                   {NETWORK_LINKS.map((link, i) => {
@@ -948,7 +1053,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                           cx={node.x}
                           cy={node.y}
                           r={isDoc ? 14 : 10}
-                          fill={isDoc ? 'var(--color-surface-dark)' : isSelected ? 'var(--color-text-primary)' : 'var(--color-surface-card)'}
+                          fill={isDoc ? 'var(--color-surface-dark)' : isSelected ? 'var(--color-text-primary)' : 'white'}
                           stroke="var(--color-text-primary)"
                           strokeWidth="1.5"
                           className="transition-all duration-300 hover:scale-110"
@@ -959,7 +1064,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                           x={node.x}
                           y={node.y + (isDoc ? 26 : 22)}
                           textAnchor="middle"
-                          className="font-sans text-[10px] font-semibold text-[var(--color-text-primary)] select-none uppercase tracking-wide fill-[var(--color-text-primary)]"
+                          className="font-sans text-[10px] font-bold text-[var(--color-text-primary)] select-none uppercase tracking-wide fill-[var(--color-text-primary)]"
                         >
                           {node.id === 'doc' ? 'Draft' : node.id.split('-')[0]}
                         </text>
@@ -969,7 +1074,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 </svg>
 
                 {/* Legend floating */}
-                <div className="absolute bottom-3 left-3 bg-[var(--color-surface-card)] px-3 py-2 rounded-lg border border-[var(--color-border-subtle)] text-[9px] font-semibold tracking-wider text-[var(--color-text-secondary)] space-y-1">
+                <div className="absolute bottom-6 left-6 max-sm:relative max-sm:bottom-auto max-sm:left-auto max-sm:mt-4 max-sm:flex max-sm:flex-wrap max-sm:gap-3 max-sm:space-y-0 max-sm:justify-center bg-white px-3.5 py-2.5 rounded-xl border border-[var(--color-border-subtle)] text-[9px] font-bold tracking-wider text-[var(--color-text-secondary)] space-y-1 shadow-[0_2px_8px_rgba(20,18,14,0.01)]">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[var(--color-surface-dark)]"></span>
                     <span>HR DRAFT</span>
@@ -985,17 +1090,17 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 </div>
               </div>
 
-              <div className="text-[10px] text-[var(--color-text-muted)] tracking-wide mt-3 text-center">
+              <div className="text-[10px] text-[var(--color-text-muted)] tracking-wide mt-4 text-center font-bold uppercase">
                 * Click on any node in the interactive graph above to inspect its metadata grounding and alignment rating on the right.
               </div>
             </div>
 
             {/* Right: Selected Node Details Card */}
-            <div className="lg:col-span-5 bg-[var(--color-surface-dark)] text-neutral-300 rounded-2xl p-8 border border-stone-800 flex flex-col justify-between shadow-xl">
+            <div className="lg:col-span-5 bg-white text-[var(--color-text-primary)] rounded-[26px] p-5 sm:p-8 border border-[var(--color-border-subtle)] flex flex-col justify-between shadow-[0_16px_40px_rgba(20,18,14,0.015)] self-stretch">
               <div>
-                <div className="flex justify-between items-center pb-4 mb-6 border-b border-stone-800">
-                  <span className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase">GROUNDED EVIDENCE LOG</span>
-                  <span className="text-xs text-[var(--color-accent-safe)] font-semibold flex items-center gap-1">
+                <div className="flex justify-between items-center pb-5 mb-6 border-b border-[var(--color-border-subtle)]">
+                  <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--color-text-muted)] uppercase">GROUNDED EVIDENCE LOG</span>
+                  <span className="text-xs text-[var(--color-accent-safe)] font-bold flex items-center gap-1.5">
                     <CheckCircle className="w-3.5 h-3.5" />
                     Indexed
                   </span>
@@ -1010,39 +1115,39 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                       exit={{ opacity: 0 }}
                       className="space-y-4"
                     >
-                      <span className="inline-block text-[10px] tracking-widest font-bold text-indigo-400 uppercase bg-stone-900 border border-indigo-900 px-3 py-1 rounded-full">
+                      <span className="inline-block text-[10px] tracking-widest font-bold text-indigo-700 uppercase bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">
                         {NODE_DETAILS[selectedNodeId]?.subtitle}
                       </span>
-                      <h4 className="font-serif text-2xl text-white font-normal leading-snug">
+                      <h4 className="font-serif text-2xl text-[var(--color-text-primary)] font-normal leading-snug">
                         {NODE_DETAILS[selectedNodeId]?.title}
                       </h4>
-                      <p className="text-xs leading-relaxed text-neutral-400">
+                      <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
                         {NODE_DETAILS[selectedNodeId]?.content}
                       </p>
 
-                      <div className="bg-neutral-900 p-4 rounded-xl border border-stone-800 text-xs">
-                        <span className="text-[10px] font-bold text-neutral-500 uppercase block mb-1">Index Diagnostics</span>
-                        <span className="font-mono text-[var(--color-accent-safe)] font-medium">
+                      <div className="bg-[var(--color-bg-secondary)] p-4 rounded-2xl border border-[var(--color-border-subtle)] text-xs">
+                        <span className="text-[9px] font-bold text-[var(--color-text-muted)] uppercase block mb-1">Index Diagnostics</span>
+                        <span className="font-mono text-[var(--color-accent-safe)] font-bold">
                           {NODE_DETAILS[selectedNodeId]?.stats}
                         </span>
                       </div>
                     </motion.div>
                   ) : (
-                    <div className="text-center py-20 text-neutral-500 text-sm">
+                    <div className="text-center py-20 text-[var(--color-text-muted)] text-xs leading-relaxed">
                       Select a node in the graph map to review the audit trail logic database.
                     </div>
                   )}
                 </AnimatePresence>
               </div>
 
-              <div className="pt-8 border-t border-stone-800 mt-8 flex flex-col gap-4">
+              <div className="pt-8 border-t border-[var(--color-border-subtle)] mt-8 flex flex-col gap-4">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-neutral-400">Handbook Search Index</span>
-                  <span className="font-mono font-semibold text-white">7.4 matches/source cited</span>
+                  <span className="text-[var(--color-text-secondary)] font-semibold">Handbook Search Index</span>
+                  <span className="font-mono font-bold text-[var(--color-text-primary)]">7.4 matches/source cited</span>
                 </div>
                 <button 
                   onClick={() => alert("Searching whole handbook... 412 references indexed with 0 conflicts found.")}
-                  className="w-full py-3 bg-neutral-900 hover:bg-neutral-800 border border-stone-800 rounded-full text-xs font-semibold uppercase tracking-wider text-white transition-all cursor-pointer"
+                  className="w-full py-3.5 bg-[var(--color-surface-dark)] hover:bg-neutral-900 rounded-full text-xs font-bold uppercase tracking-wider text-white transition-all transform hover:scale-[1.015] cursor-pointer shadow-sm"
                 >
                   Verify Compliance Index
                 </button>
@@ -1055,15 +1160,16 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
       </section>
 
       {/* Section 6 — Evidence cards */}
-      <section id="evidence-section" className="py-20 md:py-28 bg-[var(--color-bg-secondary)] px-6">
-        <div className="max-w-6xl mx-auto">
+      <section id="evidence-section" className="py-32 md:py-40 bg-[var(--color-bg-secondary)] px-6 relative">
+        <div className="absolute right-1/3 bottom-1/4 w-96 h-96 rounded-full bg-[var(--color-accent-ai-glow)]/20 blur-[130px] pointer-events-none"></div>
+        <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="max-w-3xl mb-16">
-            <span className="text-[11px] uppercase tracking-widest font-bold text-[var(--color-text-muted)] block mb-3">Traceable Citation</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-normal tracking-tight text-[var(--color-text-primary)] leading-tight">
-              Grounded, <span className="italic font-normal">never guessed.</span>
+          <div className="max-w-xl mb-16 text-left">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-muted)] block mb-3">Traceable Citation</span>
+            <h2 className="font-serif text-4xl md:text-[56px] font-light tracking-tight text-[var(--color-text-primary)] leading-[1.1]">
+              Grounded, <span className="italic">never guessed.</span>
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[var(--color-text-secondary)]">
+            <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
               Lexora rejects raw text suggestions. Every rewrite is generated only by strict alignment constraints, linked to the definitive corporate governance references.
             </p>
           </div>
@@ -1081,18 +1187,18 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   key={i}
                   id={`evidence-card-${i}`}
                   whileHover={{ y: -6 }}
-                  className="bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-6 shadow-sm flex flex-col justify-between cursor-pointer group hover:shadow-md transition-all"
+                  className="bg-white border border-[var(--color-border-subtle)] rounded-[24px] p-7 shadow-[0_12px_32px_rgba(20,18,14,0.012)] flex flex-col justify-between cursor-pointer group hover:shadow-[0_16px_40px_rgba(20,18,14,0.025)] transition-all"
                   onClick={() => alert(`Reviewing grounding artifact: "${card.title}" - linked successfully with zero warnings.`)}
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-full bg-[var(--color-bg-primary)] flex items-center justify-center text-[var(--color-text-primary)] mb-5 group-hover:bg-[var(--color-text-primary)] group-hover:text-white transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-[var(--color-bg-secondary)] flex items-center justify-center text-[var(--color-text-primary)] mb-5 group-hover:bg-[var(--color-surface-dark)] group-hover:text-white transition-colors">
                       <IconComp className="w-5 h-5 stroke-[1.5]" />
                     </div>
-                    <span className="text-[11px] font-bold text-[var(--color-text-muted)] uppercase tracking-wider block mb-1">Source {i+1}</span>
+                    <span className="text-[10px] font-bold text-[var(--color-text-muted)] uppercase tracking-[0.15em] block mb-1">Source {i+1}</span>
                     <h4 className="font-serif text-xl text-[var(--color-text-primary)] font-normal mb-2">{card.title}</h4>
                     <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed mb-4">{card.desc}</p>
                   </div>
-                  <span className="text-[10px] font-semibold text-neutral-400 group-hover:text-[var(--color-text-primary)] transition-colors flex items-center gap-1 mt-4">
+                  <span className="text-[10px] font-bold text-neutral-400 group-hover:text-[var(--color-text-primary)] transition-colors flex items-center gap-1 mt-4">
                     <span>View Grounding</span>
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                   </span>
@@ -1105,15 +1211,16 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
       </section>
 
       {/* Section 7 — Risk resolution */}
-      <section id="resolution-section" className="py-20 md:py-28 px-6">
-        <div className="max-w-6xl mx-auto">
+      <section id="resolution-section" className="py-32 md:py-40 px-6 relative">
+        <div className="absolute left-1/4 top-1/3 w-[500px] h-[500px] rounded-full bg-[var(--color-accent-ai-glow)]/15 blur-[120px] pointer-events-none"></div>
+        <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="max-w-3xl mb-16">
-            <span className="text-[11px] uppercase tracking-widest font-bold text-[var(--color-text-muted)] block mb-3">Live Compliance Review</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-normal tracking-tight text-[var(--color-text-primary)] leading-tight">
-              See risk melt away, <span className="italic font-normal">line by line.</span>
+          <div className="max-w-xl mb-16 text-left">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-muted)] block mb-3">Live Compliance Review</span>
+            <h2 className="font-serif text-4xl md:text-[56px] font-light tracking-tight text-[var(--color-text-primary)] leading-[1.1]">
+              See risk melt away, <span className="italic">line by line.</span>
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[var(--color-text-secondary)]">
+            <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
               Watch Lexora resolve draft notice risks and language biases interactively. Press the resolution action trigger below to watch the draft safely transform.
             </p>
           </div>
@@ -1121,16 +1228,16 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             
             {/* Left: Document Review Window */}
-            <div className="lg:col-span-8 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-6 md:p-8 shadow-sm flex flex-col justify-between">
+            <div className="lg:col-span-8 bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-8 md:p-10 shadow-[0_16px_40px_rgba(20,18,14,0.015)] flex flex-col justify-between">
               <div>
                 <div className="flex justify-between items-center pb-4 mb-6 border-b border-[var(--color-border-subtle)]">
                   <span className="text-[10px] font-bold tracking-widest text-[var(--color-text-muted)] uppercase">DOCUMENT DRAFT — TERMINATION SUMMARY LETTER</span>
-                  <span className="text-[10px] font-bold tracking-widest text-neutral-500 uppercase">Page 1 of 1</span>
+                  <span className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase">Page 1 of 1</span>
                 </div>
 
                 {/* Animated letter lines */}
                 <div className="font-serif text-[18px] md:text-[20px] leading-relaxed text-[var(--color-text-primary)] space-y-6">
-                  <p className="text-sm font-sans text-neutral-400 mb-6">Subject: Strictly Private & Confidential</p>
+                  <p className="text-xs font-sans font-bold uppercase tracking-wider text-neutral-400 mb-6">Subject: Strictly Private & Confidential</p>
                   
                   <p>
                     "We are writing to confirm that following our restructuring review, your employment position is 
@@ -1160,7 +1267,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
 
               {/* Action trigger button */}
               <div className="mt-12 pt-6 border-t border-[var(--color-border-subtle)] flex flex-col sm:flex-row gap-4 justify-between items-center">
-                <p className="text-xs text-[var(--color-text-secondary)] italic">
+                <p className="text-xs text-[var(--color-text-secondary)] italic font-medium">
                   {risksResolved === 3 
                     ? "✓ Draft fully secured and sanitized. 0 risks remaining." 
                     : `Currently displaying ${3 - risksResolved} policy risks in draft.`}
@@ -1170,7 +1277,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   id="btn-resolve-risk"
                   onClick={handleResolveRiskStep}
                   disabled={isResolvingTransition}
-                  className="px-6 py-3 bg-[var(--color-surface-dark)] hover:bg-neutral-800 disabled:opacity-50 text-white rounded-full text-xs font-semibold uppercase tracking-wider transition-all transform hover:scale-[1.02] flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 bg-[var(--color-surface-dark)] hover:bg-neutral-900 disabled:opacity-50 text-white rounded-full text-xs font-semibold uppercase tracking-wider transition-all transform hover:scale-[1.02] flex items-center gap-2 cursor-pointer shadow-sm"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isResolvingTransition ? 'animate-spin' : ''}`} />
                   <span>{risksResolved === 3 ? "Reset Simulation" : `Resolve Next Risk (${risksResolved + 1}/3) →`}</span>
@@ -1179,36 +1286,36 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
             </div>
 
             {/* Right: Live Risk stats */}
-            <div className="lg:col-span-4 bg-[var(--color-surface-dark)] border border-stone-800 text-neutral-300 rounded-2xl p-8 flex flex-col justify-between shadow-xl">
+            <div className="lg:col-span-4 bg-white border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] rounded-[26px] p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(20,18,14,0.015)] self-stretch">
               <div>
-                <span className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase">REAL-TIME TELEMETRY</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--color-text-muted)] uppercase block">REAL-TIME TELEMETRY</span>
                 
                 <div className="mt-8 space-y-6">
                   {/* Stat 1 */}
-                  <div className="flex justify-between items-center pb-3 border-b border-stone-800">
-                    <span className="text-xs text-neutral-400 flex items-center gap-2">
+                  <div className="flex justify-between items-center pb-3.5 border-b border-[var(--color-border-subtle)]">
+                    <span className="text-xs text-[var(--color-text-secondary)] font-semibold flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-accent-critical)]"></span>
                       Critical Notice Risks
                     </span>
-                    <span className="font-mono text-lg font-bold text-white">
+                    <span className="font-mono text-lg font-bold text-[var(--color-text-primary)]">
                       {risksResolved >= 1 ? '0' : '1'}
                     </span>
                   </div>
 
                   {/* Stat 2 */}
-                  <div className="flex justify-between items-center pb-3 border-b border-stone-800">
-                    <span className="text-xs text-neutral-400 flex items-center gap-2">
+                  <div className="flex justify-between items-center pb-3.5 border-b border-[var(--color-border-subtle)]">
+                    <span className="text-xs text-[var(--color-text-secondary)] font-semibold flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-accent-warning)]"></span>
                       Warning Bias Phrasing
                     </span>
-                    <span className="font-mono text-lg font-bold text-white">
+                    <span className="font-mono text-lg font-bold text-[var(--color-text-primary)]">
                       {risksResolved >= 2 ? (risksResolved >= 3 ? '0' : '1') : '2'}
                     </span>
                   </div>
 
                   {/* Stat 3 */}
-                  <div className="flex justify-between items-center pb-3 border-b border-stone-800">
-                    <span className="text-xs text-neutral-400 flex items-center gap-2">
+                  <div className="flex justify-between items-center pb-3.5 border-b border-[var(--color-border-subtle)]">
+                    <span className="text-xs text-[var(--color-text-secondary)] font-semibold flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-accent-safe)]"></span>
                       Resolved Passages
                     </span>
@@ -1218,9 +1325,9 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   </div>
                 </div>
 
-                <div className="mt-8 p-4 bg-stone-900 border border-stone-800 rounded-xl">
-                  <span className="text-[9px] text-neutral-500 uppercase block font-semibold mb-1">Confidence rating</span>
-                  <span className="font-serif text-2xl text-white font-normal block">
+                <div className="mt-8 p-5 bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)] rounded-2xl shadow-[0_2px_8px_rgba(20,18,14,0.01)]">
+                  <span className="text-[9px] text-[var(--color-text-muted)] uppercase block font-semibold mb-1">Confidence rating</span>
+                  <span className="font-serif text-2xl text-[var(--color-text-primary)] font-normal block">
                     {risksResolved === 0 && "54% (Unsafe)"}
                     {risksResolved === 1 && "71% (Caution)"}
                     {risksResolved === 2 && "88% (Adequate)"}
@@ -1229,7 +1336,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 </div>
               </div>
 
-              <div className="pt-8 border-t border-stone-800 mt-8 text-center text-xs text-neutral-400">
+              <div className="pt-8 border-t border-[var(--color-border-subtle)] mt-8 text-center text-[10px] text-[var(--color-text-muted)] font-bold uppercase tracking-wider">
                 Grounded on Employment Rights Act §86 notice parameters
               </div>
             </div>
@@ -1240,46 +1347,47 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
       </section>
 
       {/* Section 8 — Audit trail */}
-      <section id="audit-section" className="py-20 md:py-28 bg-[var(--color-bg-secondary)] px-6">
-        <div className="max-w-6xl mx-auto">
+      <section id="audit-section" className="py-32 md:py-40 bg-[var(--color-bg-secondary)] px-6 relative">
+        <div className="absolute left-1/2 top-1/4 w-[400px] h-[400px] rounded-full bg-[var(--color-accent-ai-glow)]/15 blur-[130px] pointer-events-none"></div>
+        <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="max-w-3xl mb-12">
-            <span className="text-[11px] uppercase tracking-widest font-bold text-[var(--color-text-muted)] block mb-3">Immutable Ledger</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-normal tracking-tight text-[var(--color-text-primary)] leading-tight">
-              Every decision, <span className="italic font-normal">provable.</span>
+          <div className="max-w-xl mb-16 text-left">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-muted)] block mb-3">Immutable Ledger</span>
+            <h2 className="font-serif text-4xl md:text-[56px] font-light tracking-tight text-[var(--color-text-primary)] leading-[1.1]">
+              Every decision, <span className="italic">provable.</span>
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[var(--color-text-secondary)]">
+            <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
               Lexora builds a secure audit trail of changes made to document copy. Defend your legal posture at tribunal review by proving the grounding logic for every single word change.
             </p>
           </div>
 
           {/* Interactive Search & Filters Table */}
-          <div className="bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-6 md:p-8 shadow-sm">
+          <div className="bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-5 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(20,18,14,0.015)]">
             
             {/* Header controls */}
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-between pb-6 mb-6 border-b border-[var(--color-border-subtle)]">
+            <div className="flex flex-col lg:flex-row gap-5 items-center justify-between pb-6 mb-6 border-b border-[var(--color-border-subtle)]">
               
               {/* Search Bar */}
-              <div className="relative w-full md:max-w-sm">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
+              <div className="relative w-full lg:max-w-xs">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
                 <input 
                   type="text" 
                   placeholder="Search decisions or event logs..." 
                   value={auditSearch}
                   onChange={(e) => setAuditSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 text-xs rounded-full bg-[var(--color-bg-primary)] border border-[var(--color-border-subtle)] focus:outline-none focus:ring-1 focus:ring-stone-600"
+                  className="w-full pl-11 pr-4 py-2.5 text-xs rounded-full bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)] focus:outline-none focus:ring-1 focus:ring-stone-400 text-[var(--color-text-primary)] font-medium"
                 />
               </div>
 
               {/* Status Filters */}
-              <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-                <span className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mr-2 hidden sm:inline">Filter:</span>
+              <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                <span className="text-[10px] font-bold text-[var(--color-text-muted)] uppercase tracking-wider mr-2 hidden sm:inline">Filter:</span>
                 {(['all', 'critical', 'warning', 'completed'] as const).map((filter) => (
                   <button
                     key={filter}
                     id={`btn-filter-${filter}`}
                     onClick={() => setAuditFilter(filter)}
-                    className={`px-3 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase transition-colors focus:outline-none cursor-pointer ${auditFilter === filter ? 'bg-[var(--color-surface-dark)] text-white' : 'bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'}`}
+                    className={`px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase transition-colors focus:outline-none cursor-pointer ${auditFilter === filter ? 'bg-[var(--color-surface-dark)] text-white shadow-sm' : 'bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-border-subtle)]'}`}
                   >
                     {filter}
                   </button>
@@ -1291,7 +1399,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 id="btn-export-audit"
                 onClick={handleExportAudit}
                 disabled={exporting}
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-full text-xs font-semibold uppercase tracking-wider transition-all focus:outline-none cursor-pointer"
+                className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[var(--color-surface-dark)] hover:bg-neutral-900 text-white rounded-full text-xs font-semibold uppercase tracking-wider transition-all focus:outline-none cursor-pointer shadow-sm disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{exporting ? "Compiling PDF..." : "Export Defensible Trail"}</span>
@@ -1305,12 +1413,12 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center gap-2.5"
+                  className="mb-6 p-5 bg-emerald-50/50 border border-emerald-100 rounded-2xl text-xs text-emerald-900 flex items-center gap-3 shadow-[0_2px_8px_rgba(16,185,129,0.02)]"
                 >
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
                   <div>
-                    <span className="font-bold block">Document Export Success</span>
-                    <span>An offline-defensible PDF packet containing full source-grounding metadata links has been generated locally.</span>
+                    <span className="font-bold block text-emerald-950 mb-0.5">Document Export Success</span>
+                    <span className="leading-relaxed">An offline-defensible PDF packet containing full source-grounding metadata links has been generated locally.</span>
                   </div>
                 </motion.div>
               )}
@@ -1393,31 +1501,33 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
       </section>
 
       {/* Section 9 — Final CTA */}
-      <section id="final-cta-section" className="py-24 md:py-32 bg-[var(--color-surface-dark)] text-neutral-300 relative overflow-hidden px-6 text-center">
-        {/* Background ambient light */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-indigo-500 opacity-10 blur-3xl pointer-events-none"></div>
+      <section id="final-cta-section" className="py-32 md:py-40 bg-[var(--color-bg-secondary)] relative overflow-hidden px-6 text-center">
+        <div className="absolute left-1/3 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[var(--color-accent-ai-glow)]/20 blur-[130px] pointer-events-none"></div>
 
-        <div className="max-w-4xl mx-auto relative z-10">
-          <span className="text-[11px] uppercase tracking-widest font-bold text-neutral-400 block mb-3">Immediate Adoption</span>
+        <div className="max-w-4xl mx-auto bg-white border border-[var(--color-border-subtle)] rounded-[32px] p-6 sm:p-10 md:p-16 shadow-[0_24px_60px_rgba(20,18,14,0.02)] relative z-10 overflow-hidden text-center">
+          <div className="absolute -left-12 -top-12 w-48 h-48 rounded-full bg-[var(--color-accent-ai-glow)]/20 blur-3xl pointer-events-none"></div>
+          <div className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-[var(--color-accent-ai-glow)]/20 blur-3xl pointer-events-none"></div>
+          
+          <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-muted)] block mb-3 relative z-10">Immediate Adoption</span>
           
           {/* Headline with serif italic */}
-          <h2 className="font-serif text-4xl md:text-6xl font-normal text-white tracking-tight leading-tight max-w-3xl mx-auto">
-            Send with <span className="italic font-normal">confidence.</span>
+          <h2 className="font-serif text-4xl md:text-[56px] font-light text-[var(--color-text-primary)] tracking-tight leading-[1.1] max-w-2xl mx-auto relative z-10">
+            Send with <span className="italic">confidence.</span>
           </h2>
           
-          <p className="mt-6 text-sm md:text-base text-neutral-400 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] max-w-xl mx-auto leading-relaxed relative z-10">
             Join the People and Legal leaders getting early access to Lexora — the AI layer that reviews every letter, PIP, offer, and policy before it goes out.
           </p>
 
-          <div className="mt-10 max-w-md mx-auto">
-            <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-2.5 p-1.5 bg-neutral-900 border border-stone-800 rounded-full">
+          <div className="mt-10 max-w-md mx-auto relative z-10">
+            <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-2 p-1.5 bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)] rounded-[20px] sm:rounded-full">
               <input 
                 id="cta-email-input"
                 type="email" 
                 placeholder="you@company.com" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-grow px-5 py-3 text-sm rounded-full bg-transparent text-white focus:outline-none placeholder-neutral-500 border-none disabled:opacity-50"
+                className="flex-grow px-5 py-3 text-sm rounded-[14px] sm:rounded-full bg-stone-100/50 sm:bg-transparent text-[var(--color-text-primary)] focus:outline-none placeholder-stone-400 border-none disabled:opacity-50 font-medium"
                 required
                 disabled={waitlistStatus === 'submitting'}
               />
@@ -1425,11 +1535,11 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 id="cta-btn-submit"
                 type="submit"
                 disabled={waitlistStatus === 'submitting'}
-                className="px-6 py-3 bg-white text-neutral-900 hover:bg-neutral-100 disabled:opacity-50 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
+                className="px-6 py-3 bg-[var(--color-surface-dark)] hover:bg-neutral-900 text-white disabled:opacity-50 rounded-[14px] sm:rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 shadow-sm"
               >
                 {waitlistStatus === 'submitting' ? (
                   <>
-                    <span className="w-3 h-3 border-2 border-neutral-950 border-t-transparent rounded-full animate-spin"></span>
+                    <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                     <span>Saving...</span>
                   </>
                 ) : (
@@ -1445,7 +1555,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   initial={{ opacity: 0, y: 5 }} 
                   animate={{ opacity: 1, y: 0 }} 
                   exit={{ opacity: 0 }}
-                  className="text-xs text-emerald-400 font-medium mt-3"
+                  className="text-xs text-emerald-600 font-bold mt-4"
                 >
                   ✓ Registered! We have logged <span className="underline">{registeredEmail}</span> for priority access.
                 </motion.p>
@@ -1455,15 +1565,15 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                   initial={{ opacity: 0, y: 5 }} 
                   animate={{ opacity: 1, y: 0 }} 
                   exit={{ opacity: 0 }}
-                  className="text-xs text-[var(--color-accent-critical)] font-medium mt-3"
+                  className="text-xs text-[var(--color-accent-critical)] font-bold mt-4"
                 >
                   ⚠ Please enter a valid company email address.
                 </motion.p>
               )}
             </AnimatePresence>
 
-            <p className="mt-4 text-xs text-neutral-500 italic">
-              Founding members get lifetime discounted pricing and a direct line to the product design team.
+            <p className="mt-5 text-[10px] text-[var(--color-text-muted)] tracking-wider uppercase font-bold">
+              Founding members get lifetime discounted pricing and early feature access.
             </p>
           </div>
         </div>

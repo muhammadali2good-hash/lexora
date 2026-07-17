@@ -106,40 +106,40 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
 
   return (
     <div id="feedback-page-container" className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] font-sans selection:bg-neutral-200">
-      {/* Mini Nav */}
-      <nav id="feedback-nav" className="max-w-6xl mx-auto px-6 py-8 flex justify-between items-center">
+      {/* Mini Nav (Floating Pill Style) */}
+      <nav id="feedback-nav" className="max-w-5xl mx-auto px-4 pt-8 pb-4 flex justify-between items-center">
         <button 
           id="btn-nav-logo"
           onClick={onBack}
-          className="flex items-center gap-3 group focus:outline-none"
+          className="flex items-center gap-2.5 group focus:outline-none pl-1.5"
         >
           {/* Monoline Shield Logo */}
-          <div className="w-8 h-8 rounded-md flex items-center justify-center transition-transform group-hover:scale-105">
+          <div className="w-7 h-7 rounded-md flex items-center justify-center transition-transform group-hover:scale-105">
             <svg className="w-6 h-6 stroke-[var(--color-text-primary)] fill-none" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-          <span className="font-sans font-semibold tracking-[0.15em] text-sm uppercase">Lexora</span>
+          <span className="font-sans font-bold tracking-[0.25em] text-[13px] uppercase text-[var(--color-text-primary)]">Lexora</span>
         </button>
 
         <button 
           id="btn-back-link"
           onClick={onBack} 
-          className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors group focus:outline-none focus:ring-1 focus:ring-stone-400 p-2 rounded-md"
+          className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors group focus:outline-none focus:ring-1 focus:ring-stone-400 p-2 rounded-full border border-[var(--color-border-subtle)] px-4 bg-white shadow-[0_2px_8px_rgba(20,18,14,0.01)]"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          <span>Back to Landing Page</span>
+          <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+          <span>Back to Landing</span>
         </button>
       </nav>
 
       {/* Main Feedback Content */}
-      <main id="feedback-main" className="max-w-3xl mx-auto px-6 py-12 md:py-20">
-        <div className="text-center mb-12">
-          <span className="inline-block text-[11px] tracking-[0.1em] font-medium text-[var(--color-text-muted)] uppercase mb-3">Feedback Hub</span>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-normal leading-tight text-[var(--color-text-primary)]">
-            Suggest an <span className="italic font-normal">improvement.</span>
+      <main id="feedback-main" className="max-w-3xl mx-auto px-6 py-20 md:py-28">
+        <div className="text-center mb-16 max-w-xl mx-auto">
+          <span className="inline-block text-[10px] tracking-[0.2em] font-bold text-[var(--color-text-muted)] uppercase mb-3">Feedback Hub</span>
+          <h1 className="font-serif text-5xl md:text-6xl font-light tracking-tight leading-[1.1] text-[var(--color-text-primary)]">
+            Suggest an <span className="italic">improvement.</span>
           </h1>
-          <p className="mt-4 text-[16px] md:text-[18px] text-[var(--color-text-secondary)] max-w-xl mx-auto leading-relaxed">
+          <p className="mt-5 text-[15px] md:text-[16px] text-[var(--color-text-secondary)] leading-relaxed">
             Tell us what would make Lexora better for your HR compliance workflow. Every suggestion goes straight to our product design team.
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-2xl p-8 md:p-10 shadow-[0_20px_60px_rgba(20,18,14,0.03)]"
+          className="bg-white border border-[var(--color-border-subtle)] rounded-[26px] p-8 md:p-12 shadow-[0_24px_60px_rgba(20,18,14,0.02),0_4px_16px_rgba(20,18,14,0.01)]"
         >
           <AnimatePresence mode="wait">
             {isSubmitted ? (
@@ -306,7 +306,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="p-5 bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)] rounded-xl relative group">
+                    <div className="p-6 bg-white border border-[var(--color-border-subtle)] rounded-2xl relative group shadow-[0_4px_20px_rgba(20,18,14,0.01)] hover:shadow-[0_8px_30px_rgba(20,18,14,0.02)] transition-all duration-300">
                       <div className="flex justify-between items-start mb-2">
                         <div>
                           <span className="font-medium text-xs text-[var(--color-text-primary)]">{sub.name}</span>
