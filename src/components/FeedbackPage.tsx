@@ -119,7 +119,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-          <span className="font-sans font-bold tracking-[0.25em] text-[13px] uppercase text-[var(--color-text-primary)]">Lexora</span>
+          <span className="font-sans font-bold tracking-[0.25em] text-[13px] uppercase text-[var(--color-text-primary)]">REGIQO</span>
         </button>
 
         <button 
@@ -140,7 +140,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
             Suggest an <span className="italic">improvement.</span>
           </h1>
           <p className="mt-5 text-[15px] md:text-[16px] text-[var(--color-text-secondary)] leading-relaxed">
-            Tell us what would make Lexora better for your HR compliance workflow. Every suggestion goes straight to our product design team.
+            Tell us what would make REGIQO better for your HR compliance workflow. Every suggestion goes straight to our product design team.
           </p>
         </div>
 
@@ -166,7 +166,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
                 </div>
                 <h3 className="font-serif text-2xl text-[var(--color-text-primary)] mb-2">Feedback Dispatched</h3>
                 <p className="text-[var(--color-text-secondary)] max-w-md mx-auto text-sm">
-                  Thank you for helping us refine Lexora. Your feedback has been automatically sent to <span className="font-semibold text-[var(--color-text-primary)]">muhammadali2good@gmail.com</span> and logged in your history.
+                  Thank you for helping us refine REGIQO. Your feedback has been automatically sent to <span className="font-semibold text-[var(--color-text-primary)]">muhammadali2good@gmail.com</span> and logged in your history.
                 </p>
                 <button 
                   id="btn-another-feedback"
@@ -221,7 +221,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
                     <label htmlFor="feedback-msg" className="block text-[11px] tracking-wider font-semibold text-[var(--color-text-muted)] uppercase">
-                      How can Lexora serve you better?
+                      How can REGIQO serve you better?
                     </label>
                     <span className={`text-[11px] ${message.length > maxChars ? 'text-[var(--color-accent-critical)]' : 'text-[var(--color-text-muted)]'}`}>
                       {message.length}/{maxChars}
@@ -346,7 +346,7 @@ export default function FeedbackPage({ onBack }: FeedbackPageProps) {
               onClick={onBack} 
               className="underline text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] font-medium focus:outline-none"
             >
-              Lexora Product Hub
+              REGIQO Product Hub
             </button>
           </p>
         </div>

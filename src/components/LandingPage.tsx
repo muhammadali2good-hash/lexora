@@ -183,7 +183,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
   });
 
   return (
-    <div id="lexora-landing" className="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] font-sans antialiased selection:bg-neutral-200">
+    <div id="regiqo-landing" className="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] font-sans antialiased selection:bg-neutral-200">
       
       {/* 1. Nav (Sticky & Floating Pill) */}
       <div id="landing-header-container" className="sticky top-6 z-50 max-w-5xl mx-auto px-4 w-full transition-all duration-300">
@@ -195,7 +195,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
             </div>
-            <span className="font-sans font-bold tracking-[0.25em] text-[13px] uppercase text-[var(--color-text-primary)]">Lexora</span>
+            <span className="font-sans font-bold tracking-[0.25em] text-[13px] uppercase text-[var(--color-text-primary)]">REGIQO</span>
           </div>
 
           {/* Center Links */}
@@ -299,7 +299,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-[var(--color-border-subtle)] rounded-full mb-8 shadow-[0_2px_8px_rgba(20,18,14,0.01)]">
             <span className="w-1.5 h-1.5 bg-[var(--color-accent-safe)] rounded-full animate-ping"></span>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-secondary)]">Introducing Lexora HR</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-text-secondary)]">Introducing REGIQO HR</span>
           </div>
 
           {/* Headline pairing upright + italic */}
@@ -309,7 +309,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
 
           {/* Subheading */}
           <p className="mt-6 text-[16px] md:text-[18px] text-[var(--color-text-secondary)] max-w-xl mx-auto font-sans leading-relaxed">
-            Lexora is the AI compliance intelligence layer that reviews every HR document — for tone, risk, and policy alignment — before it ever reaches an employee.
+            REGIQO is the AI compliance intelligence layer that reviews every HR document — for tone, risk, and policy alignment — before it ever reaches an employee.
           </p>
 
           {/* Waitlist Early Access Form */}
@@ -446,7 +446,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                     <div className="flex-1">
                       <span className="text-[10px] font-semibold text-[var(--color-accent-safe)] tracking-wider uppercase block mb-1">Optimized Compliant Revision</span>
                       <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-r-xl rounded-bl-xl text-xs text-neutral-800 leading-relaxed max-w-2xl">
-                        <span className="font-semibold text-emerald-800">Lexora Rewrite Approved:</span> "Subject to standard consultation reviews pursuant to Handbook §4.2, structured transition provisions shall apply..."
+                        <span className="font-semibold text-emerald-800">REGIQO Rewrite Approved:</span> "Subject to standard consultation reviews pursuant to Handbook §4.2, structured transition provisions shall apply..."
                         <div className="mt-2 text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
                           <Check className="w-3.5 h-3.5" /> Checked & aligned with Employment Rights Act 1996 schedule 4
                         </div>
@@ -561,7 +561,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               One sentence can cost <span className="italic">£1.2M.</span>
             </h2>
             <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
-              Tribunal exposure hides inside language that felt fine when written. Lexora reads every draft the way a specialist employment lawyer would — sentence by sentence.
+              Tribunal exposure hides inside language that felt fine when written. REGIQO reads every draft the way a specialist employment lawyer would — sentence by sentence.
             </p>
           </div>
 
@@ -596,7 +596,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
                      for underperformance."
                   </p>
                   <p className="text-xs font-sans text-[var(--color-text-muted)] leading-relaxed italic">
-                    * Click the highlighted phrases above to see Lexora's legal reasoning and real-time handbook citations on the right.
+                    * Click the highlighted phrases above to see REGIQO's legal reasoning and real-time handbook citations on the right.
                   </p>
                 </div>
               </div>
@@ -983,7 +983,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               Every sentence, <span className="italic">connected to your</span> source of truth.
             </h2>
             <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
-              Lexora maps every word in your draft back to concrete reference policies, manager guidelines, and federal statutes. Click on nodes in the interactive map below to query the indexed metadata.
+              REGIQO maps every word in your draft back to concrete reference policies, manager guidelines, and federal statutes. Click on nodes in the interactive map below to query the indexed metadata.
             </p>
           </div>
 
@@ -1170,7 +1170,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               Grounded, <span className="italic">never guessed.</span>
             </h2>
             <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
-              Lexora rejects raw text suggestions. Every rewrite is generated only by strict alignment constraints, linked to the definitive corporate governance references.
+              REGIQO rejects raw text suggestions. Every rewrite is generated only by strict alignment constraints, linked to the definitive corporate governance references.
             </p>
           </div>
 
@@ -1221,7 +1221,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               See risk melt away, <span className="italic">line by line.</span>
             </h2>
             <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
-              Watch Lexora resolve draft notice risks and language biases interactively. Press the resolution action trigger below to watch the draft safely transform.
+              Watch REGIQO resolve draft notice risks and language biases interactively. Press the resolution action trigger below to watch the draft safely transform.
             </p>
           </div>
 
@@ -1357,7 +1357,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               Every decision, <span className="italic">provable.</span>
             </h2>
             <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
-              Lexora builds a secure audit trail of changes made to document copy. Defend your legal posture at tribunal review by proving the grounding logic for every single word change.
+              REGIQO builds a secure audit trail of changes made to document copy. Defend your legal posture at tribunal review by proving the grounding logic for every single word change.
             </p>
           </div>
 
@@ -1516,7 +1516,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
           </h2>
           
           <p className="mt-5 text-[15px] text-[var(--color-text-secondary)] max-w-xl mx-auto leading-relaxed relative z-10">
-            Join the People and Legal leaders getting early access to Lexora — the AI layer that reviews every letter, PIP, offer, and policy before it goes out.
+            Join the People and Legal leaders getting early access to REGIQO — the AI layer that reviews every letter, PIP, offer, and policy before it goes out.
           </p>
 
           <div className="mt-10 max-w-md mx-auto relative z-10">
@@ -1589,7 +1589,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
               <svg className="w-6 h-6 stroke-[var(--color-text-primary)] fill-none stroke-[1.5]" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
-              <span className="font-sans font-bold tracking-[0.2em] text-sm uppercase text-[var(--color-text-primary)]">Lexora</span>
+              <span className="font-sans font-bold tracking-[0.2em] text-sm uppercase text-[var(--color-text-primary)]">REGIQO</span>
             </div>
             <p className="text-xs text-[var(--color-text-muted)] leading-relaxed max-w-sm">
               The compliance intelligence layer for AI-native HR teams. Grounded. Cited. Auditable.
@@ -1610,7 +1610,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
             <div className="space-y-3">
               <h5 className="text-[10px] font-bold tracking-widest text-[var(--color-text-primary)] uppercase">Company</h5>
               <ul className="space-y-2 text-xs">
-                <li><button onClick={() => alert("Lexora is a modern HR compliance startup built on 100% legal grounding indices.")} className="hover:text-[var(--color-text-primary)] transition-colors focus:outline-none">About</button></li>
+                <li><button onClick={() => alert("REGIQO is a modern HR compliance startup built on 100% legal grounding indices.")} className="hover:text-[var(--color-text-primary)] transition-colors focus:outline-none">About</button></li>
                 <li><button onClick={() => alert("Join our remote-first team! We are looking for compliance engineers.")} className="hover:text-[var(--color-text-primary)] transition-colors focus:outline-none">Careers</button></li>
                 <li><button onClick={onNavigateToFeedback} className="hover:text-[var(--color-text-primary)] transition-colors focus:outline-none text-left">Contact</button></li>
               </ul>
@@ -1630,7 +1630,7 @@ export default function LandingPage({ onNavigateToFeedback }: LandingPageProps) 
 
         {/* Bottom bar */}
         <div className="max-w-7xl mx-auto pt-8 mt-12 border-t border-[var(--color-border-subtle)] text-center sm:flex sm:justify-between sm:items-center text-[10px] text-[var(--color-text-muted)] uppercase tracking-wider font-semibold">
-          <span>© 2026 Lexora Technologies Inc. All rights reserved.</span>
+          <span>© 2026 REGIQO Technologies Inc. All rights reserved.</span>
           <span className="block sm:mt-0 mt-2">Crafted with precision for modern HR teams</span>
         </div>
       </footer>

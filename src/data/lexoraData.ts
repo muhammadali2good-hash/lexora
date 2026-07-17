@@ -25,7 +25,7 @@ export const INITIAL_AUDIT_TRAIL: AuditTrailItem[] = [
     event: 'Suggested rewrite accepted',
     timestamp: '14:34:02',
     status: 'safe',
-    details: 'Accepted Lexora rewrite clarifying contractual consultation dates instead of immediate termination.'
+    details: 'Accepted REGIQO rewrite clarifying contractual consultation dates instead of immediate termination.'
   },
   {
     id: 'evt-4',
@@ -68,7 +68,7 @@ export const PIPELINE_STEPS = [
     id: '02',
     name: 'Intake',
     title: 'Contextual Ingestion',
-    description: 'Lexora reads the draft to understand the relationship between actors, matching historical case records with company policy boundaries.',
+    description: 'REGIQO reads the draft to understand the relationship between actors, matching historical case records with company policy boundaries.',
     statLabel: 'Parsing depth',
     statVal: '14 distinct vectors',
     evidence: [
